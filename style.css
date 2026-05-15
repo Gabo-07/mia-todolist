@@ -1,0 +1,236 @@
+:root {
+    --primary: #14b8a6; /* Verde turquesa de la imagen */
+    --primary-hover: #0d9488;
+    --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #ccfbf1 100%);
+    --text-dark: #0f172a;
+    --text-muted: #475569;
+    --shadow: 0 10px 25px -5px rgba(20, 184, 166, 0.1), 0 8px 10px -6px rgba(20, 184, 166, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text-dark);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Fondo decorativo abstracto */
+body::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(20, 184, 166, 0.15);
+    filter: blur(80px);
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    top: 10%;
+    right: -10%;
+    z-index: -1;
+}
+
+/* Header simulando Vercel */
+.vercel-header {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vercel-logo {
+    width: 20px;
+    height: 20px;
+}
+
+.vercel-text {
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.5px;
+}
+
+/* Contenedor Principal */
+.app-container {
+    width: 100%;
+    max-width: 480px;
+    padding: 100px 20px 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.brand-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #0f766e;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.welcome-text {
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* Zona de Input */
+.input-card {
+    display: flex;
+    width: 100%;
+    background: white;
+    padding: 8px 8px 8px 20px;
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+    border: 2px solid #99f6e4;
+    margin-bottom: 25px;
+    align-items: center;
+}
+
+#task-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--text-dark);
+}
+
+#task-input::placeholder {
+    color: #94a3b8;
+}
+
+#add-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 4px 10px rgba(20, 184, 166, 0.3);
+}
+
+#add-btn:hover {
+    background: var(--primary-hover);
+    transform: scale(1.05);
+}
+
+/* Tarjeta de la Lista */
+.list-card {
+    width: 100%;
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+ul {
+    list-style: none;
+    padding: 15px 15px 5px 15px;
+}
+
+li {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    background: white;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    transition: all 0.2s ease;
+}
+
+li.completed {
+    border-color: #ccfbf1;
+    background: #f0fdfa;
+}
+
+/* Checkbox personalizado */
+.custom-checkbox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #cbd5e1;
+    border-radius: 6px;
+    margin-right: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+li.completed .custom-checkbox {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+li.completed .custom-checkbox::after {
+    content: '✓';
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.task-text {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+li.completed .task-text {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+/* Botones de acción (Editar / Eliminar) */
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px;
+    margin-left: 6px;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+.action-btn:hover {
+    opacity: 1;
+}
+
+.delete-icon:hover {
+    color: #ef4444;
+}
+
+/* Footer de la lista */
+.list-footer {
+    background: #f0fdfa;
+    padding: 12px;
+    text-align: center;
+    border-top: 1px solid #e2e8f0;
+}
+
+#task-count {
+    font-size: 11px;
+    font-weight: 700;
+    color: #0f766e;
+    letter-spacing: 0.5px;
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIA - Mi Primera App</title>
+    <!-- Importamos una fuente moderna y limpia -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Encabezado simulado de Vercel -->
+    <header class="vercel-header">
+        <svg class="vercel-logo" viewBox="0 0 76 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M37.5274 0L75.0548 65H0L37.5274 0Z" fill="black"/>
+        </svg>
+        <span class="vercel-text">Vercel</span>
+    </header>
+
+    <main class="app-container">
+        <h1 class="brand-title">MIA</h1>
+        <h2 class="welcome-text">¡Hola! ¿Qué haremos hoy? 💡</h2>
+        
+        <div class="input-card">
+            <input type="text" id="task-input" placeholder="¿Una nueva tarea?">
+            <button id="add-btn" aria-label="Añadir tarea">+</button>
+        </div>
+
+        <div class="list-card">
+            <ul id="task-list">
+                <!-- Las tareas se generarán aquí con JavaScript -->
+            </ul>
+            <div class="list-footer">
+                <span id="task-count">3 TAREAS PENDIENTES. ¡VAMOS!</span>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
